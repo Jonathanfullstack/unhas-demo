@@ -1,0 +1,25 @@
+name: clinica-estetica-24h
+services:
+  - name: web
+    source_dir: /
+    github:
+      repo: seu-usuario/clinica-js
+      branch: main
+    run_command: npm start
+    environment_slug: node-js
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    routes:
+      - path: /
+    envs:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: ${db.DATABASE_URL}
+
+databases:
+  - name: db
+    engine: PG
+    version: "15"
+    size_slug: db-s-dev-database
+    num_nodes: 1

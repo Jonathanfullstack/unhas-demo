@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agendamento online — Nail Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=2.1-elegant" />
+    <link rel="stylesheet" href="theme-elegant.css?v=2" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <script src="config.js"></script>
+    <script src="apply-brand.js"></script>
+  </head>
+  <body class="preload-animations theme-elegant">
+    <header>
+      <nav>
+        <div class="logo">
+          <img
+            src="logo.png?v=whitelabel-1"
+            alt=""
+            data-brand-logo-alt
+            class="logo-img"
+          />
+        </div>
+
+        <!-- Menu Hambúrguer para Mobile -->
+        <button class="hamburger-menu" aria-label="Abrir menu de navegação" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Links de Navegação Desktop -->
+        <div class="nav-links">
+          <a href="index.html" class="active">Agendar</a>
+          <a href="admin.html">Admin</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Menu Mobile - Novo Design (FORA do header para overlay total) -->
+    <div class="mobile-menu">
+      <div class="mobile-menu-header">
+        <div class="mobile-menu-logo">
+          <img
+            src="logo.png?v=whitelabel-1"
+            alt=""
+            data-brand-logo-alt
+            class="mobile-logo-img"
+          />
+        </div>
+        <button class="mobile-menu-close" onclick="clinica.closeMobileMenu()" aria-label="Fechar menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="mobile-menu-links">
+        <a href="index.html" onclick="clinica.closeMobileMenu()">
+          <i class="fas fa-home"></i>
+          Página Inicial
+        </a>
+        <a href="admin.html" onclick="clinica.closeMobileMenu()">
+          <i class="fas fa-cog"></i>
+          Admin
+        </a>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero / Seção de Apresentação (estilo banner: texto à esquerda, foto à direita, fundo branco) -->
+      <section class="presentation-section hero-style">
+        <div class="presentation-container hero-container">
+          <div class="hero-content">
+            <h1 id="brandHeroHeadline" class="hero-headline">
+              Unhas impecáveis com quem vive de detalhe.
+            </h1>
+            <p id="brandHeroDescription" class="hero-description">
+              Alongamento, gel, blindagem e nail art. Agende online em poucos cliques.
+            </p>
+            <a href="#servicos" class="hero-cta">
+              Agendar horário
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="hero-image-wrap">
+            <img
+              id="brandHeroImage"
+              src="iza-inicio-cite.png"
+              alt="Atendimento em nail design"
+              loading="eager"
+              class="hero-img"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção do Salão -->
+      <section class="salon-section">
+        <div class="salon-container">
+          <div class="salon-card">
+            <div class="salon-image">
+              <img src="salao.jpg" alt="Interior do estúdio de unhas" loading="lazy" />
+            </div>
+            <div class="salon-content">
+              <h3 id="brandSalonTitle">Nosso espaço</h3>
+              <p id="brandSalonText">
+                Ambiente limpo e acolhedor para suas clientes se sentirem à
+                vontade durante o atendimento, com foco em higiene e resultado.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfólio Section -->
+      <section class="portfolio-section animate-on-scroll">
+        <div class="portfolio-container">
+            <div class="portfolio-header">
+            <div id="brandPortfolioSubtitle" class="section-subtitle">Inspirações</div>
+            <h2 id="brandPortfolioTitle" class="section-title">Portfólio de unhas</h2>
+            <p id="brandPortfolioDesc" class="section-description">
+              Estilos e técnicas para inspirar suas clientes — troque pelas fotos do trabalho real do estúdio.
+            </p>
+          </div>
+
+          <div class="portfolio-carousel">
+            <div class="carousel-container">
+              <div class="carousel-track">
+                <div class="portfolio-card">
+                  <div class="card-image">
+                    <img
+                      src="alongamento-fibra.jpg"
+                      alt="Alongamento de Fibra de Vidro"
+                      loading="lazy"
+                    />
+                    <div class="card-overlay">
+                      <div class="overlay-content">
+                        <span class="service-category">Unhas</span>
+                        <h3 class="service-title">Fibra de Vidro</h3>
+                        <p class="service-description">
+                          Alongamento resistente e natural
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portfolio-card">
+                  <div class="card-image">
+                    <img
+                      src="carrosel-francesinha.jpg"
+                      alt="Unhas Francesinhas"
+                      loading="lazy"
+                    />
+                    <div class="card-overlay">
+                      <div class="overlay-content">
+                        <span class="service-category">Unhas</span>
+                        <h3 class="service-title">Francesinhas</h3>
+                        <p class="service-description">Elegância atemporal</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portfolio-card">
+                  <div class="card-image">
+                    <img
+                      src="alongamento-gel.jpg"
+                      alt="Alongamento em Gel"
+                      loading="lazy"
+                    />
+                    <div class="card-overlay">
+                      <div class="overlay-content">
+                        <span class="service-category">Unhas</span>
+                        <h3 class="service-title">Alongamento Gel</h3>
+                        <p class="service-description">Durabilidade e beleza</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portfolio-card">
+                  <div class="card-image">
+                    <img
+                      src="esmaltacao-gel.jpg"
+                      alt="Esmaltação em Gel"
+                      loading="lazy"
+                    />
+                    <div class="card-overlay">
+                      <div class="overlay-content">
+                        <span class="service-category">Unhas</span>
+                        <h3 class="service-title">Esmaltação Gel</h3>
+                        <p class="service-description">Acabamento perfeito</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portfolio-card">
+                  <div class="card-image">
+                    <img
+                      src="blindagem.jpg"
+                      alt="Blindagem de Unhas"
+                      loading="lazy"
+                    />
+                    <div class="card-overlay">
+                      <div class="overlay-content">
+                        <span class="service-category">Unhas</span>
+                        <h3 class="service-title">Blindagem</h3>
+                        <p class="service-description">
+                          Fortalecimento e proteção
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portfolio-card">
+                  <div class="card-image">
+                    <img
+                      src="manutencao.jpg"
+                      alt="Manutenção de Alongamento"
+                      loading="lazy"
+                    />
+                    <div class="card-overlay">
+                      <div class="overlay-content">
+                        <span class="service-category">Unhas</span>
+                        <h3 class="service-title">Manutenção</h3>
+                        <p class="service-description">Cuidado continuado</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portfolio-card">
+                  <div class="card-image">
+                    <img src="carrosel.jpg" alt="Unha" loading="lazy" />
+                    <div class="card-overlay">
+                      <div class="overlay-content">
+                        <span class="service-category">Unhas</span>
+                        <h3 class="service-title">Unha</h3>
+                        <p class="service-description">
+                          Trabalho personalizado
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portfolio-card">
+                  <div class="card-image">
+                    <img src="carrosel-2.jpg" alt="Unha" loading="lazy" />
+                    <div class="card-overlay">
+                      <div class="overlay-content">
+                        <span class="service-category">Unhas</span>
+                        <h3 class="service-title">Unha</h3>
+                        <p class="service-description">
+                          Trabalho personalizado
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="portfolio-card">
+                  <div class="card-image">
+                    <img src="carrosel-3.jpg" alt="Unha" loading="lazy" />
+                    <div class="card-overlay">
+                      <div class="overlay-content">
+                        <span class="service-category">Unhas</span>
+                        <h3 class="service-title">Unha</h3>
+                        <p class="service-description">
+                          Trabalho personalizado
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navegação do Carrossel - Removida para design mais limpo -->
+
+            <!-- Indicadores do Carrossel -->
+            <div class="carousel-indicators">
+              <span
+                class="indicator active"
+                onclick="clinica.goToSlide(0)"
+                role="button"
+                aria-label="Ir para slide 1"
+                tabindex="0"
+              ></span>
+              <span class="indicator" onclick="clinica.goToSlide(1)" role="button" aria-label="Ir para slide 2" tabindex="0"></span>
+              <span class="indicator" onclick="clinica.goToSlide(2)" role="button" aria-label="Ir para slide 3" tabindex="0"></span>
+              <span class="indicator" onclick="clinica.goToSlide(3)" role="button" aria-label="Ir para slide 4" tabindex="0"></span>
+              <span class="indicator" onclick="clinica.goToSlide(4)" role="button" aria-label="Ir para slide 5" tabindex="0"></span>
+              <span class="indicator" onclick="clinica.goToSlide(5)" role="button" aria-label="Ir para slide 6" tabindex="0"></span>
+              <span class="indicator" onclick="clinica.goToSlide(6)" role="button" aria-label="Ir para slide 7" tabindex="0"></span>
+              <span class="indicator" onclick="clinica.goToSlide(7)" role="button" aria-label="Ir para slide 8" tabindex="0"></span>
+              <span class="indicator" onclick="clinica.goToSlide(8)" role="button" aria-label="Ir para slide 9" tabindex="0"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicos" class="services-grid-section animate-on-scroll">
+        <h3>Nossos Serviços</h3>
+        <div id="servicesGrid" class="services-grid">
+          <!-- Serviços serão carregados dinamicamente -->
+        </div>
+      </section>
+
+
+      <!-- Modal de Agendamento Moderno -->
+      <div id="bookingModal" class="modal">
+        <div class="modal-content">
+          <div class="booking-system">
+            <!-- Header do Agendamento -->
+            <div class="booking-header">
+              <div class="back-arrow" onclick="closeBookingModal()" role="button" aria-label="Voltar" tabindex="0">
+                <i class="fas fa-arrow-left"></i>
+              </div>
+              <h2>Fazer uma reserva</h2>
+            </div>
+
+            <div class="booking-content">
+              <!-- Preview do Serviço -->
+              <div class="service-preview">
+                <div id="serviceImage" class="service-image">
+                  <!-- Imagem do serviço será carregada aqui -->
+                </div>
+                <div class="service-details">
+                  <h3 id="modalServiceName">Nome do Serviço</h3>
+                  <div class="service-info">
+                    <span class="duration">
+                      <i class="fas fa-clock"></i>
+                      <span id="modalServiceDuration">60 min</span>
+                    </span>
+                    <span class="service-price">
+                      <i class="fas fa-tag"></i> R$
+                      <span id="modalServicePrice">80,00</span>
+                    </span>
+                  </div>
+                  <p id="modalServiceDescription">Descrição do serviço</p>
+                </div>
+              </div>
+
+              <!-- Conteúdo de seleção de data -->
+              <div id="dateSelectionContent" class="date-selection-content">
+                <div class="modern-calendar">
+                  <div class="calendar-header">
+                    <h3 class="calendar-title" id="currentMonthYear">
+                      Agosto 2025
+                    </h3>
+                  </div>
+
+                  <div class="calendar-nav">
+                    <button
+                      class="calendar-nav-arrow"
+                      onclick="previousMonth()"
+                    >
+                      <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="calendar-nav-arrow" onclick="nextMonth()">
+                      <i class="fas fa-chevron-right"></i>
+                    </button>
+                  </div>
+
+                  <div class="calendar-weekdays">
+                    <div class="weekday">DOM.</div>
+                    <div class="weekday">SEG.</div>
+                    <div class="weekday">TER.</div>
+                    <div class="weekday">QUA.</div>
+                    <div class="weekday">QUI.</div>
+                    <div class="weekday">SEX.</div>
+                    <div class="weekday">SÁB.</div>
+                  </div>
+
+                  <div id="calendarGrid" class="calendar-grid">
+                    <!-- Calendário será gerado aqui -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Conteúdo de seleção de horário -->
+              <div
+                id="timeSelectionContent"
+                class="time-selection-content"
+                style="display: none"
+              >
+                <div class="time-selection-modern">
+                  <h4>Selecione um horário</h4>
+                  <div id="availableTimes" class="time-slots-container">
+                    <!-- Horários disponíveis serão carregados aqui -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Conteúdo de dados pessoais -->
+              <div
+                id="personalDataContent"
+                class="personal-data-content"
+                style="display: none"
+              >
+                <div class="appointment-summary">
+                  <h4>Resumo do Agendamento</h4>
+                  <div id="appointmentSummary" class="summary-details">
+                    <!-- Resumo será preenchido aqui -->
+                  </div>
+                </div>
+
+                <div class="personal-data-form">
+                  <h4>Dados Pessoais</h4>
+                  <form id="appointmentForm">
+                    <div class="form-group">
+                      <label for="clientName">Nome Completo</label>
+                      <input
+                        type="text"
+                        id="clientName"
+                        name="clientName"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="clientPhone">Telefone</label>
+                      <input
+                        type="tel"
+                        id="clientPhone"
+                        name="clientPhone"
+                        required
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="clientNotes">Observações (opcional)</label>
+                      <textarea
+                        id="clientNotes"
+                        name="clientNotes"
+                        rows="3"
+                      ></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                      <i class="fas fa-check"></i>
+                      Confirmar Agendamento
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p id="brandFooter">© 2026 Studio Unhas Demo.</p>
+    </footer>
+
+    <!-- Modal de Confirmação Customizado -->
+    <div id="customConfirmModal" class="custom-confirm-modal">
+      <div class="confirm-dialog">
+        <div class="confirm-header">
+          <div class="confirm-icon">⚠️</div>
+          <h3 class="confirm-title" id="confirmTitle">Confirmar Ação</h3>
+        </div>
+        <div class="confirm-content">
+          <p class="confirm-message" id="confirmMessage">
+            Tem certeza que deseja realizar esta ação?
+          </p>
+          <div class="confirm-actions">
+            <button
+              id="confirmCancelBtn"
+              class="confirm-btn confirm-btn-secondary"
+            >
+              Cancelar
+            </button>
+            <button id="confirmOkBtn" class="confirm-btn confirm-btn-primary">
+              Confirmar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=2.0.9-admin-display-fix"></script>
+  </body>
+</html>

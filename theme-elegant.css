@@ -1,0 +1,557 @@
+/**
+ * Tema elegante — camada visual moderna (paleta dourada, tipografia refinada).
+ * Carregado após style.css para sobrescrever com prioridade.
+ */
+
+:root {
+  --e-gold-50: #fffbeb;
+  --e-gold-100: #fef3c7;
+  --e-gold-200: #fde68a;
+  --e-gold-300: #fcd34d;
+  --e-gold-400: #e8c547;
+  --e-gold-500: #d4a84b;
+  --e-gold-600: #c9a227;
+  --e-gold-700: #b8860b;
+  --e-gold-800: #92680e;
+  --e-gold-900: #713f12;
+  --e-ink: #1c1917;
+  --e-ink-soft: #44403c;
+  --e-muted: #78716c;
+  --e-surface: #fafaf9;
+  --e-paper: #ffffff;
+  --e-ring: rgba(201, 162, 39, 0.35);
+  /* Outfit = títulos (geométrica, moderna) | Inter = texto (neutra, legível) */
+  --e-font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --e-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --e-radius: 1.25rem;
+  --e-radius-lg: 1.75rem;
+  --e-shadow: 0 4px 24px -4px rgba(28, 25, 23, 0.06),
+    0 16px 48px -12px rgba(201, 162, 39, 0.14);
+  --e-shadow-hover: 0 24px 48px -12px rgba(28, 25, 23, 0.12),
+    0 12px 32px -8px rgba(201, 162, 39, 0.22);
+}
+
+/* Tipografia global */
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--e-font-sans) !important;
+  color: var(--e-ink-soft) !important;
+  background: linear-gradient(
+      180deg,
+      var(--e-surface) 0%,
+      #f5f5f4 42%,
+      #fafaf9 100%
+    )
+    fixed !important;
+  letter-spacing: 0.01em;
+}
+
+body p,
+body span:not(.fas):not(.far):not(.fab),
+body div,
+body label,
+body input,
+body textarea,
+body select,
+body button {
+  font-family: var(--e-font-sans) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.hero-headline,
+.section-title,
+.section-subtitle,
+.salon-content h3,
+.services-grid-section h3,
+.dashboard-header h2,
+.login-container h2,
+.tab-header h3,
+.preview-header h4,
+.service-title {
+  font-family: var(--e-font-display) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: var(--e-gold-700) !important;
+}
+
+a:hover {
+  color: var(--e-gold-900) !important;
+}
+
+/* Faixa dourada no topo do header */
+header {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.12) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, var(--e-shadow) !important;
+  position: sticky !important;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--e-gold-800),
+    var(--e-gold-500),
+    var(--e-gold-300),
+    var(--e-gold-600),
+    var(--e-gold-800)
+  );
+  z-index: 5;
+  pointer-events: none;
+}
+
+.nav-links a {
+  background: rgba(255, 251, 235, 0.6) !important;
+  border: 1px solid rgba(201, 162, 39, 0.2) !important;
+  color: var(--e-ink-soft) !important;
+  border-radius: 999px !important;
+  padding: 0.5rem 1.15rem !important;
+  font-weight: 500 !important;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--e-gold-900) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(254, 243, 199, 0.95),
+    rgba(255, 251, 235, 0.98)
+  ) !important;
+  border-color: var(--e-gold-500) !important;
+  box-shadow: 0 2px 12px var(--e-ring) !important;
+}
+
+.hamburger-menu span {
+  background: linear-gradient(
+    90deg,
+    var(--e-gold-700),
+    var(--e-gold-500)
+  ) !important;
+  box-shadow: none !important;
+}
+
+/* Menu mobile */
+.mobile-menu {
+  background: linear-gradient(
+    165deg,
+    #fffefb 0%,
+    #faf8f5 45%,
+    #f5f0e8 100%
+  ) !important;
+}
+
+.mobile-menu-header {
+  border-bottom-color: rgba(201, 162, 39, 0.18) !important;
+}
+
+.mobile-menu-links a {
+  border-radius: var(--e-radius) !important;
+}
+
+/* Hero */
+.presentation-section.hero-style {
+  background: radial-gradient(
+      ellipse 120% 80% at 100% 0%,
+      rgba(254, 243, 199, 0.45) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 0% 100%,
+      rgba(253, 230, 138, 0.2) 0%,
+      transparent 50%
+    ),
+    linear-gradient(180deg, #fffefb 0%, #fafaf9 100%) !important;
+  padding-bottom: 2.5rem !important;
+}
+
+.hero-headline {
+  color: var(--e-gold-900) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  text-wrap: balance;
+}
+
+.hero-description {
+  color: var(--e-muted) !important;
+  max-width: 28rem !important;
+}
+
+.hero-cta {
+  background: linear-gradient(
+    135deg,
+    var(--e-gold-600) 0%,
+    var(--e-gold-700) 45%,
+    #8d6910 100%
+  ) !important;
+  border-radius: 999px !important;
+  padding: 0.95rem 1.75rem !important;
+  box-shadow: 0 8px 28px rgba(201, 162, 39, 0.38),
+    0 2px 0 rgba(255, 255, 255, 0.25) inset !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.hero-cta:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 14px 36px rgba(201, 162, 39, 0.45) !important;
+  color: #fff !important;
+}
+
+/* Foto hero: moldura elegante em vez de máscara radial forte */
+.presentation-section.hero-style .hero-img {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  border-radius: var(--e-radius-lg) !important;
+  box-shadow: var(--e-shadow-hover), 0 0 0 1px rgba(201, 162, 39, 0.12) !important;
+  object-fit: cover !important;
+}
+
+.hero-image-wrap {
+  position: relative !important;
+}
+
+.hero-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: calc(var(--e-radius-lg) + 6px);
+  background: linear-gradient(
+    135deg,
+    rgba(201, 162, 39, 0.35),
+    rgba(253, 230, 138, 0.15),
+    rgba(201, 162, 39, 0.25)
+  );
+  z-index: -1;
+  opacity: 0.9;
+}
+
+/* Salão */
+.salon-section {
+  background: transparent !important;
+  padding-top: 2rem !important;
+  padding-bottom: 2.5rem !important;
+}
+
+.salon-section::before {
+  opacity: 0.6 !important;
+}
+
+.salon-card {
+  border-radius: var(--e-radius-lg) !important;
+  border: 1px solid rgba(201, 162, 39, 0.14) !important;
+  box-shadow: var(--e-shadow) !important;
+  overflow: hidden !important;
+  background: var(--e-paper) !important;
+}
+
+.salon-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: var(--e-shadow-hover) !important;
+}
+
+.salon-content h3 {
+  color: var(--e-gold-900) !important;
+  font-size: 2rem !important;
+}
+
+.salon-content p {
+  color: var(--e-muted) !important;
+  max-width: 36rem;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.salon-image {
+  border-radius: 0 !important;
+}
+
+/* Portfólio */
+.portfolio-section {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 235, 0.35) 0%,
+    #fafaf9 100%
+  ) !important;
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+}
+
+.section-subtitle {
+  color: var(--e-gold-700) !important;
+  letter-spacing: 0.18em !important;
+  font-family: var(--e-font-sans) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+}
+
+.section-title {
+  color: var(--e-ink) !important;
+  font-size: clamp(2rem, 5vw, 3rem) !important;
+  font-weight: 600 !important;
+}
+
+.section-description {
+  color: var(--e-muted) !important;
+}
+
+.portfolio-card {
+  border-radius: var(--e-radius-lg) !important;
+  border: 1px solid rgba(201, 162, 39, 0.1) !important;
+  box-shadow: var(--e-shadow) !important;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-12px) rotate(0deg) !important;
+  box-shadow: var(--e-shadow-hover) !important;
+}
+
+.card-overlay {
+  background: linear-gradient(
+    145deg,
+    rgba(113, 63, 18, 0.92) 0%,
+    rgba(201, 162, 39, 0.88) 50%,
+    rgba(146, 104, 14, 0.9) 100%
+  ) !important;
+}
+
+.indicator.active {
+  background: linear-gradient(
+    135deg,
+    var(--e-gold-600),
+    var(--e-gold-700)
+  ) !important;
+  border-color: var(--e-gold-600) !important;
+}
+
+/* Serviços */
+.services-grid-section {
+  background: transparent !important;
+  margin: 0 auto !important;
+  max-width: 1200px !important;
+  padding: 2.5rem 1rem 3rem !important;
+}
+
+.services-grid-section h3 {
+  color: var(--e-gold-900) !important;
+  font-size: clamp(1.75rem, 4vw, 2.25rem) !important;
+  margin-bottom: 2rem !important;
+  position: relative;
+}
+
+.services-grid-section h3::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 0.75rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--e-gold-600),
+    var(--e-gold-300),
+    var(--e-gold-600)
+  );
+}
+
+.services-grid {
+  gap: 1.5rem !important;
+}
+
+.service-card {
+  border-radius: var(--e-radius) !important;
+  border: 1px solid rgba(201, 162, 39, 0.12) !important;
+  background: var(--e-paper) !important;
+  box-shadow: 0 2px 16px rgba(28, 25, 23, 0.04) !important;
+  overflow: hidden !important;
+}
+
+.service-card:hover {
+  border-color: rgba(201, 162, 39, 0.35) !important;
+  box-shadow: var(--e-shadow) !important;
+}
+
+.service-card h4 {
+  color: var(--e-ink) !important;
+  font-family: var(--e-font-display) !important;
+}
+
+.service-card .price {
+  color: var(--e-gold-800) !important;
+  font-family: var(--e-font-display) !important;
+  font-size: 1.35rem !important;
+}
+
+.service-card .book-btn {
+  border-radius: 999px !important;
+  background: linear-gradient(
+    135deg,
+    var(--e-gold-600),
+    var(--e-gold-800)
+  ) !important;
+  box-shadow: 0 4px 16px rgba(201, 162, 39, 0.35) !important;
+}
+
+.service-card .book-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Modal agendamento */
+.modal {
+  background-color: rgba(28, 25, 23, 0.55) !important;
+  backdrop-filter: blur(6px);
+}
+
+.booking-header,
+.modal .booking-header {
+  background: linear-gradient(
+    135deg,
+    var(--e-gold-700) 0%,
+    var(--e-gold-600) 40%,
+    #7c5a0f 100%
+  ) !important;
+  box-shadow: 0 4px 24px rgba(113, 63, 18, 0.25) !important;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(180deg, #fafaf9 0%, #f5f5f4 100%) !important;
+  border-top: 1px solid rgba(201, 162, 39, 0.12) !important;
+  color: var(--e-muted) !important;
+  padding: 2.5rem 1rem !important;
+}
+
+footer a {
+  color: var(--e-gold-800) !important;
+  font-weight: 500 !important;
+}
+
+footer a:hover {
+  color: var(--e-gold-900) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid var(--e-gold-500);
+}
+
+/* Admin */
+.login-container {
+  border-radius: var(--e-radius-lg) !important;
+  border: 1px solid rgba(201, 162, 39, 0.15) !important;
+  box-shadow: var(--e-shadow) !important;
+  background: var(--e-paper) !important;
+}
+
+.login-container h2 {
+  color: var(--e-gold-900) !important;
+  font-family: var(--e-font-display) !important;
+}
+
+.admin-dashboard {
+  border-radius: var(--e-radius-lg) !important;
+  border: 1px solid rgba(201, 162, 39, 0.12) !important;
+  box-shadow: var(--e-shadow) !important;
+  overflow: hidden !important;
+}
+
+.dashboard-header {
+  background: linear-gradient(
+    135deg,
+    var(--e-gold-800) 0%,
+    var(--e-gold-600) 50%,
+    #6b4f0c 100%
+  ) !important;
+  padding: 1.75rem !important;
+}
+
+.dashboard-header h2 {
+  font-family: var(--e-font-display) !important;
+  font-size: 1.65rem !important;
+}
+
+.stats-grid {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 235, 0.5) 0%,
+    #f5f5f4 100%
+  ) !important;
+}
+
+.stat-card {
+  border-radius: var(--e-radius) !important;
+  border: 1px solid rgba(201, 162, 39, 0.1) !important;
+  box-shadow: 0 2px 12px rgba(28, 25, 23, 0.04) !important;
+}
+
+.stat-card p {
+  color: var(--e-gold-900) !important;
+  font-family: var(--e-font-display) !important;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  color: var(--e-gold-800) !important;
+  border-bottom-color: var(--e-gold-600) !important;
+}
+
+.tabs {
+  border-bottom: 1px solid rgba(201, 162, 39, 0.12) !important;
+  background: rgba(255, 255, 255, 0.6) !important;
+}
+
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--e-gold-600),
+    var(--e-gold-800)
+  ) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 14px rgba(201, 162, 39, 0.35) !important;
+}
+
+/* Confirmação custom */
+.confirm-dialog {
+  border-radius: var(--e-radius-lg) !important;
+  border: 1px solid rgba(201, 162, 39, 0.15) !important;
+  box-shadow: var(--e-shadow-hover) !important;
+}
+
+.confirm-btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--e-gold-600),
+    var(--e-gold-800)
+  ) !important;
+  border-radius: 999px !important;
+}
+
+/* Calendário no modal */
+.calendar-title,
+.modern-calendar .calendar-title {
+  color: var(--e-gold-900) !important;
+  font-family: var(--e-font-display) !important;
+}
+
+/* Reduz movimento */
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta:hover,
+  .portfolio-card:hover,
+  .salon-card:hover,
+  .service-card:hover {
+    transform: none !important;
+  }
+}

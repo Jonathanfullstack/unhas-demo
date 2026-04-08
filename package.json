@@ -1,0 +1,45 @@
+{
+  "name": "clinica-estetica-nodejs",
+  "version": "2.0.0",
+  "description": "Base white-label de agendamento online para estúdios e empreendedoras de unhas (Node.js)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "railway": "node railway-start.js",
+    "dev": "nodemon server.js",
+    "backup": "node backup-database.js",
+    "migrate": "node migrate-to-postgresql.js",
+    "import": "node import-appointments.js",
+    "import-janeiro": "node import-janeiro-2026.js",
+    "limpar-agendamentos": "node limpar-agendamentos.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "clinica",
+    "estetica",
+    "agendamentos",
+    "nodejs",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "pg": "^8.11.3",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}
