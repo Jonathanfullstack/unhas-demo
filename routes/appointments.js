@@ -694,7 +694,7 @@ async function createAppointmentWithSqliteOnly(
       whatsappReminder = {
         url: ownerNotification.url,
         message:
-          "Envie esta confirmação para a empreendedora (Izabela) via WhatsApp.",
+          "Envie esta confirmação para a empreendedora via WhatsApp.",
       };
     } catch (e) {
       console.warn("⚠️ WhatsApp URL:", e.message);
@@ -1130,7 +1130,7 @@ router.post("/", async (req, res) => {
       whatsappReminder = {
         url: ownerNotification.url,
         message:
-          "Envie esta confirmação para a empreendedora (Izabela) via WhatsApp.",
+          "Envie esta confirmação para a empreendedora via WhatsApp.",
       };
       console.log(
         `📱 WhatsApp empreendedora: ${ownerNotification.phone}, cliente: ${clientReminder.phone}`
@@ -1242,7 +1242,7 @@ router.post("/", async (req, res) => {
           whatsappReminder = {
             url: ownerNotification.url,
             message:
-              "Envie esta confirmação para a empreendedora (Izabela) via WhatsApp.",
+              "Envie esta confirmação para a empreendedora via WhatsApp.",
           };
         } catch (e) {
           console.warn("⚠️ WhatsApp URL (fallback):", e.message);

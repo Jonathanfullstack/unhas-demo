@@ -10,27 +10,27 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=2.1-elegant" />
-    <link rel="stylesheet" href="theme-elegant.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=2.9-flat-buttons" />
+    <link rel="stylesheet" href="theme-elegant.css?v=15" />
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
       rel="stylesheet"
     />
 
     <script src="config.js"></script>
-    <script src="apply-brand.js"></script>
+    <script src="apply-brand.js?v=1"></script>
   </head>
   <body class="preload-animations theme-elegant">
     <header>
       <nav>
-        <div class="logo">
+        <a href="index.html" class="logo logo-link">
           <img
-            src="logo.png?v=whitelabel-1"
+            src="logo.png"
             alt=""
+            class="logo-img brand-logo-img"
             data-brand-logo-alt
-            class="logo-img"
           />
-        </div>
+        </a>
 
         <!-- Menu Hambúrguer para Mobile -->
         <button class="hamburger-menu" aria-label="Abrir menu de navegação" aria-expanded="false">
@@ -51,12 +51,14 @@
     <div class="mobile-menu">
       <div class="mobile-menu-header">
         <div class="mobile-menu-logo">
-          <img
-            src="logo.png?v=whitelabel-1"
-            alt=""
-            data-brand-logo-alt
-            class="mobile-logo-img"
-          />
+          <div class="logo-link logo-link--drawer">
+            <img
+              src="logo.png"
+              alt=""
+              class="logo-img mobile-logo-img brand-logo-img"
+              data-brand-logo-alt
+            />
+          </div>
         </div>
         <button class="mobile-menu-close" onclick="clinica.closeMobileMenu()" aria-label="Fechar menu">
           <i class="fas fa-times"></i>
@@ -491,6 +493,6 @@
       </div>
     </div>
 
-    <script src="script.js?v=2.0.9-admin-display-fix"></script>
+    <script src="script.js?v=2.0.11-admin-split-dashboard"></script>
   </body>
 </html>

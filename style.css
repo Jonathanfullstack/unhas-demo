@@ -434,22 +434,13 @@ body {
 
   .logo-img {
     max-width: 100% !important;
-    height: 72px !important;
+    height: 80px !important;
     width: auto !important;
-    overflow: hidden !important;
-    border-radius: 10px !important;
-    filter: drop-shadow(0 3px 10px rgba(214, 158, 46, 0.15)) !important;
-    transition: all 0.3s ease !important;
+    object-fit: contain !important;
   }
 
-  .logo-img:hover {
-    filter: drop-shadow(0 4px 15px rgba(214, 158, 46, 0.25)) !important;
-  }
-
-  .mobile-logo-img {
-    height: 48px !important;
-    width: auto !important;
-    max-width: 100% !important;
+  .mobile-menu .logo-img {
+    height: 76px !important;
   }
 
   /* Garantir que o menu mobile não cause problemas */
@@ -816,22 +807,23 @@ body.menu-open {
 }
 
 .mobile-cta-btn {
-  background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%);
+  background: #c9a227;
   color: white;
   border: none;
   padding: 1rem 2rem;
-  border-radius: 12px;
+  border-radius: 999px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease;
   width: 100%;
-  box-shadow: 0 4px 15px rgba(214, 158, 46, 0.3);
+  box-shadow: none;
+  filter: none;
 }
 
 .mobile-cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(214, 158, 46, 0.4);
+  background: #b8860b;
+  filter: none;
 }
 
 .logo {
@@ -852,23 +844,17 @@ body.menu-open {
 }
 
 .logo-img {
-  height: 100px;
+  height: 88px;
   width: auto;
-  border-radius: 12px;
+  max-width: min(85vw, 520px);
+  display: block;
+  flex-shrink: 0;
   object-fit: contain;
-  filter: drop-shadow(0 4px 12px rgba(214, 158, 46, 0.15));
-  transition: all 0.3s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.logo-img:hover {
-  filter: drop-shadow(0 6px 20px rgba(214, 158, 46, 0.25));
-}
-
-.mobile-logo-img {
-  height: 48px;
-  width: auto;
-  border-radius: 6px;
-  object-fit: contain;
+.mobile-menu .logo-img {
+  height: 80px;
 }
 
 .logo h1 {
@@ -1222,20 +1208,21 @@ main > section:first-child {
   align-items: center;
   gap: 0.5rem;
   padding: 0.9rem 1.6rem;
-  background: linear-gradient(135deg, #c9a227, #b8860b);
+  background: #c9a227;
   color: #fff;
   font-weight: 600;
   font-size: 1rem;
   text-decoration: none;
-  border-radius: 8px;
-  box-shadow: 0 4px 14px rgba(184, 134, 11, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 999px;
+  box-shadow: none;
+  filter: none;
+  transition: background-color 0.2s ease;
   opacity: 0;
   animation: fadeInUp 0.6s ease-out 0.65s forwards;
 }
 .hero-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(184, 134, 11, 0.4);
+  background: #b8860b;
+  box-shadow: none;
   color: #fff;
 }
 .hero-cta i {
@@ -1337,10 +1324,9 @@ main > section:first-child {
     overflow-x: hidden !important;
   }
 
-  /* Desabilitar animações que podem causar overflow no mobile */
-  .portfolio-card:hover {
-    transform: translateY(-10px) !important;
-    /* Remover rotação no mobile */
+  /* Carrossel: hover mais contido no mobile */
+  .portfolio-carousel .portfolio-card:hover {
+    transform: translateY(-5px) !important;
   }
 
   /* Garantir que elementos animados não saiam da tela */
@@ -1783,11 +1769,6 @@ main > section:first-child {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.salon-card:hover .salon-image img {
-  transform: scale(1.05);
 }
 
 .salon-content {
@@ -1972,44 +1953,24 @@ main > section:first-child {
   font-weight: 600;
   text-decoration: none;
   color: white;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  transform: translateY(0) scale(1);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow: none;
+  filter: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
     "Helvetica Neue", Arial, sans-serif;
   min-width: 180px;
   justify-content: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   letter-spacing: 0.025em;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: none;
+  border: 1px solid transparent;
 }
 
 .contact-btn:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
   text-decoration: none;
-}
-
-.contact-btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.6s;
-}
-
-.contact-btn:hover::before {
-  left: 100%;
+  box-shadow: none;
+  filter: none;
 }
 
 .contact-btn i {
@@ -2017,39 +1978,25 @@ main > section:first-child {
 }
 
 .whatsapp-btn {
-  background: linear-gradient(135deg, #25d366 0%, #1db954 50%, #128c7e 100%);
-  border: 1px solid rgba(37, 211, 102, 0.3);
+  background: #25d366;
+  border: 1px solid #1ebe57;
 }
 
 .whatsapp-btn:hover {
-  background: linear-gradient(135deg, #1db954 0%, #25d366 50%, #0fa654 100%);
+  background: #1ebe57;
   color: white;
-  border-color: rgba(37, 211, 102, 0.5);
+  border-color: #18a34a;
 }
 
 .instagram-btn {
-  background: linear-gradient(
-    135deg,
-    #833ab4 0%,
-    #c13584 25%,
-    #e4405f 50%,
-    #f56040 75%,
-    #ffdc80 100%
-  );
-  border: 1px solid rgba(228, 64, 95, 0.3);
+  background: #c13584;
+  border: 1px solid #a82e73;
 }
 
 .instagram-btn:hover {
-  background: linear-gradient(
-    135deg,
-    #405de6 0%,
-    #833ab4 25%,
-    #c13584 50%,
-    #e4405f 75%,
-    #fd1d1d 100%
-  );
+  background: #a82e73;
   color: white;
-  border-color: rgba(228, 64, 95, 0.5);
+  border-color: #8f2763;
 }
 
 /* Responsividade para as novas seções */
@@ -2226,7 +2173,7 @@ main > section:first-child {
 
 .carousel-track {
   display: flex;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 2, 1);
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   gap: 2rem;
   width: 100%;
   max-width: 100%;
@@ -2250,19 +2197,20 @@ main > section:first-child {
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08),
     0 4px 15px rgba(214, 158, 46, 0.05);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease;
   cursor: pointer;
   position: relative;
   border: 1px solid rgba(214, 158, 46, 0.05);
   backdrop-filter: blur(10px);
-  will-change: transform, box-shadow;
 }
 
 .portfolio-card:hover {
-  transform: translateY(-15px) rotate(1deg);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2),
-    0 20px 40px rgba(214, 158, 46, 0.15);
-  border-color: rgba(214, 158, 46, 0.3);
+  transform: translateY(-10px) rotate(0.5deg);
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.16),
+    0 14px 34px rgba(214, 158, 46, 0.12);
+  border-color: rgba(214, 158, 46, 0.28);
 }
 
 .portfolio-card::after {
@@ -2278,7 +2226,7 @@ main > section:first-child {
     transparent 50%
   );
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.45s ease;
   pointer-events: none;
 }
 
@@ -2297,7 +2245,7 @@ main > section:first-child {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Ajustes específicos de posição para imagens do carrossel */
@@ -2310,7 +2258,7 @@ main > section:first-child {
 }
 
 .portfolio-card:hover .card-image img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 /* Overlay do Card */
@@ -2330,7 +2278,7 @@ main > section:first-child {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   padding: 2rem;
 }
 
@@ -2341,7 +2289,7 @@ main > section:first-child {
 .overlay-content {
   text-align: center;
   transform: translateY(20px);
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .portfolio-card:hover .overlay-content {
@@ -2395,19 +2343,20 @@ main > section:first-child {
   border-radius: 50%;
   background: #e2e8f0;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease, border-color 0.35s ease;
   border: 2px solid transparent;
 }
 
 .indicator:hover {
   background: #cbd5e0;
-  transform: scale(1.2);
+  transform: scale(1.12);
 }
 
 .indicator.active {
   background: #d69e2e;
   border-color: #d69e2e;
-  transform: scale(1.2);
+  transform: scale(1.12);
 }
 
 /* Responsividade do Portfólio */
@@ -2666,7 +2615,7 @@ main > section:first-child {
 }
 
 .service-card .book-btn {
-  background: linear-gradient(135deg, #c9a227 0%, #b8860b 100%);
+  background: #c9a227;
   color: #fff;
   padding: 0.65rem 1rem;
   border: none;
@@ -2675,16 +2624,17 @@ main > section:first-child {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
     "Helvetica Neue", Arial, sans-serif;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease;
   width: 100%;
   font-size: 0.9rem;
   line-height: 1.4;
-  box-shadow: 0 2px 8px rgba(184, 134, 11, 0.25);
+  box-shadow: none;
+  filter: none;
 }
 
 .service-card .book-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(184, 134, 11, 0.35);
+  background: #b8860b;
+  box-shadow: none;
 }
 
 /* Modal de Agendamento - Mobile First */
@@ -3239,82 +3189,41 @@ main > section:first-child {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%);
+  background: #c9a227;
   color: white;
-  box-shadow: 0 4px 15px rgba(214, 158, 46, 0.3);
+  box-shadow: none;
+  filter: none;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   position: relative;
-  overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-primary::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.5s ease;
-}
-
-.btn-primary:hover::before {
-  left: 100%;
+  overflow: visible;
+  transition: background-color 0.2s ease;
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 8px 30px rgba(214, 158, 46, 0.5);
-  background: linear-gradient(135deg, #e5b439 0%, #c8882a 100%);
+  background: #b8860b;
+  box-shadow: none;
 }
 
 .btn-primary:active {
-  transform: translateY(-1px) scale(0.98);
-  transition: all 0.1s ease;
+  background: #a67c00;
 }
 
 .btn-secondary {
-  background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+  background: #4a5568;
   color: white;
-  box-shadow: 0 4px 15px rgba(113, 128, 150, 0.3);
+  box-shadow: none;
+  filter: none;
   position: relative;
-  overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-secondary::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.1),
-    transparent
-  );
-  transition: left 0.5s ease;
-}
-
-.btn-secondary:hover::before {
-  left: 100%;
+  overflow: visible;
+  transition: background-color 0.2s ease;
 }
 
 .btn-secondary:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 25px rgba(113, 128, 150, 0.4);
-  background: linear-gradient(135deg, #7d8ba3 0%, #556278 100%);
+  background: #374151;
+  box-shadow: none;
 }
 
 /* Forms - Mobile First */
@@ -3396,13 +3305,13 @@ main > section:first-child {
 
 /* Botão WhatsApp */
 .btn-whatsapp {
-  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  background: #25d366;
   color: white;
   padding: 0.5rem 1rem;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
   font-weight: 600;
   font-size: 0.85rem;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
@@ -3410,39 +3319,41 @@ main > section:first-child {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+  box-shadow: none;
+  filter: none;
   line-height: 1.4;
 }
 
 .btn-whatsapp:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-  background: linear-gradient(135deg, #128c7e 0%, #0d6b5f 100%);
+  background: #1ebe57;
+  box-shadow: none;
 }
 
 .btn-whatsapp:active {
-  transform: translateY(0);
+  background: #18a34a;
 }
 
 .btn-cancel {
-  background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+  background: #f56565;
   color: white;
   padding: 0.5rem 1rem;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
   font-weight: 600;
   font-size: 0.85rem;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
     "Helvetica Neue", Arial, sans-serif;
   flex: 1;
   line-height: 1.4;
+  box-shadow: none;
+  filter: none;
 }
 
 .btn-cancel:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 15px rgba(245, 101, 101, 0.3);
+  background: #e53e3e;
+  box-shadow: none;
 }
 
 /* Login Section - Mobile First */
@@ -4001,7 +3912,7 @@ main > section:first-child {
 
 /* Clear Filters Button */
 .clear-filters-btn {
-  background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%);
+  background: #c9a227;
   color: white;
   border: none;
   padding: 0.5rem 1rem;
@@ -4009,18 +3920,19 @@ main > section:first-child {
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease;
   margin-left: 1rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
+  filter: none;
 }
 
 .clear-filters-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background: #b8860b;
+  box-shadow: none;
 }
 
 .clear-filters-btn:active {
-  transform: translateY(0);
+  background: #a67c00;
 }
 
 .date-today {
@@ -4637,7 +4549,7 @@ footer a:hover {
 
 /* Botão de Salvar com Preview */
 .save-with-preview {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: #059669;
   margin-top: 1rem;
   width: 100%;
   padding: 1rem;
@@ -4647,18 +4559,18 @@ footer a:hover {
   border-radius: 8px;
   color: white;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  transition: background-color 0.2s ease;
+  box-shadow: none;
+  filter: none;
 }
 
 .save-with-preview:hover {
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  background: #047857;
+  box-shadow: none;
 }
 
 .save-with-preview:active {
-  transform: translateY(0);
+  background: #065f46;
 }
 
 /* Confirmação de Atualização */
@@ -4965,10 +4877,10 @@ footer a:hover {
 }
 
 .calendar-day.selected {
-  background: #d69e2e;
+  background: #c9a227;
   color: white;
-  transform: scale(1.1);
-  box-shadow: 0 4px 15px rgba(214, 158, 46, 0.3);
+  transform: scale(1.05);
+  box-shadow: none;
 }
 
 .calendar-day.today {
@@ -5083,17 +4995,15 @@ footer a:hover {
 }
 
 .time-slot-pill:hover {
-  border-color: #d69e2e;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(214, 158, 46, 0.15);
+  border-color: #c9a227;
+  box-shadow: none;
 }
 
 .time-slot-pill.selected {
-  background: #d69e2e;
-  border-color: #d69e2e;
+  background: #c9a227;
+  border-color: #c9a227;
   color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(214, 158, 46, 0.3);
+  box-shadow: none;
 }
 
 .time-slot-pill.available {
@@ -5287,29 +5197,29 @@ footer a:hover {
 }
 
 .appointments-list .btn-cancel {
-  background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+  background: #f56565;
   color: white;
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
   font-weight: 600;
   font-size: 0.9rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  box-shadow: 0 2px 8px rgba(245, 101, 101, 0.3);
+  box-shadow: none;
+  filter: none;
 }
 
 .appointments-list .btn-cancel:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(245, 101, 101, 0.4);
-  background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+  background: #e53e3e;
+  box-shadow: none;
 }
 
 .appointments-list .btn-cancel:active {
-  transform: translateY(0);
+  background: #c53030;
 }
 
 .appointments-list .appointment-item.confirmed {
@@ -5575,60 +5485,46 @@ footer a:hover {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease;
   min-width: 120px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  box-shadow: none;
+  filter: none;
 }
 
 .confirm-btn-primary {
-  background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%);
+  background: #c9a227;
   color: white;
-  box-shadow: 0 4px 15px rgba(214, 158, 46, 0.3);
+  border-radius: 999px;
+  box-shadow: none;
+  filter: none;
 }
 
 .confirm-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(214, 158, 46, 0.4);
+  background: #b8860b;
+  filter: none;
 }
 
 .confirm-btn-primary:active {
-  transform: translateY(0);
+  background: #a67c00;
 }
 
 .confirm-btn-secondary {
-  background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+  background: #4a5568;
   color: white;
-  box-shadow: 0 4px 15px rgba(113, 128, 150, 0.3);
+  border-radius: 999px;
+  box-shadow: none;
+  filter: none;
 }
 
 .confirm-btn-secondary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(113, 128, 150, 0.4);
+  background: #374151;
+  filter: none;
 }
 
 .confirm-btn-secondary:active {
-  transform: translateY(0);
-}
-
-.confirm-btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.5s;
-}
-
-.confirm-btn:hover::before {
-  left: 100%;
+  background: #2d3748;
 }
 
 /* Animações */
@@ -6001,13 +5897,13 @@ footer a:hover {
 }
 
 .btn-danger {
-  background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+  background: #f56565;
   color: white;
   padding: 0.5rem 1rem;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
   font-weight: 600;
   font-size: 0.85rem;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
@@ -6015,18 +5911,18 @@ footer a:hover {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  box-shadow: 0 2px 8px rgba(245, 101, 101, 0.3);
+  box-shadow: none;
+  filter: none;
   line-height: 1.4;
 }
 
 .btn-danger:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(245, 101, 101, 0.4);
-  background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+  background: #e53e3e;
+  box-shadow: none;
 }
 
 .btn-danger:active {
-  transform: translateY(0);
+  background: #c53030;
 }
 
 /* ================================
@@ -6114,15 +6010,16 @@ nav {
 
 .hero-cta,
 .btn-primary {
-  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
-  box-shadow: 0 10px 24px rgba(236, 72, 153, 0.28);
+  background: #c9a227;
+  box-shadow: none;
+  filter: none;
   border: none;
 }
 
 .hero-cta:hover,
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(236, 72, 153, 0.35);
+  background: #b8860b;
+  box-shadow: none;
 }
 
 .section-title {
@@ -6167,9 +6064,9 @@ nav {
 }
 
 .tab-btn.active {
-  background: linear-gradient(135deg, #fdf2f8, #f5f3ff);
-  border: 1px solid #fbcfe8;
-  color: #7e22ce;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #92400e;
 }
 
 .filters,
@@ -6254,11 +6151,11 @@ header {
 }
 
 nav {
-  min-height: 76px !important;
+  min-height: 104px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 0.5rem 1rem !important;
+  padding: 0.55rem 1rem !important;
 }
 
 .logo {
@@ -6274,9 +6171,10 @@ nav {
 }
 
 .logo-img {
-  height: 58px !important;
+  height: 88px !important;
   width: auto !important;
-  border-radius: 10px;
+  max-width: min(82vw, 520px) !important;
+  object-fit: contain !important;
 }
 
 .nav-links {
@@ -6294,9 +6192,10 @@ nav {
 
 .nav-links a:hover,
 .nav-links a.active {
-  background: linear-gradient(135deg, #fdf2f8, #f5f3ff) !important;
-  color: #be185d !important;
-  border-color: #f9a8d4 !important;
+  background: #c9a227 !important;
+  color: #ffffff !important;
+  border-color: #b8860b !important;
+  box-shadow: none !important;
 }
 
 main {
@@ -6338,12 +6237,12 @@ main {
 
 @media (max-width: 767px) {
   nav {
-    min-height: 68px !important;
-    padding: 0.35rem 0.75rem !important;
+    min-height: 96px !important;
+    padding: 0.45rem 0.75rem !important;
   }
 
   .logo-img {
-    height: 46px !important;
+    height: 72px !important;
   }
 
   .nav-links {
@@ -6424,10 +6323,11 @@ main {
 
 .hero-cta,
 .btn-primary {
-  background: linear-gradient(135deg, #d3ac50, #b8871f) !important;
+  background: #c9a227 !important;
   color: #fff !important;
-  border-radius: 10px !important;
-  box-shadow: 0 10px 22px rgba(182, 133, 32, 0.22) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  filter: none !important;
 }
 
 .hero-image-wrap {
@@ -6680,37 +6580,36 @@ main > section:first-child,
   padding-top: 0 !important;
 }
 
-/* Logo mais visível e elegante */
+/* Marca: imagem + nome, sem caixa em volta */
 .logo {
   display: flex !important;
   align-items: center !important;
 }
 
+.logo-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  text-decoration: none !important;
+  color: inherit;
+}
+
 .logo-img {
-  height: 78px !important;
-  width: auto !important;
-  border-radius: 14px !important;
-  background: rgba(255, 255, 255, 0.98);
-  padding: 0.2rem 0.45rem;
-  border: 1px solid rgba(198, 154, 47, 0.22);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12),
-    0 2px 8px rgba(198, 154, 47, 0.2);
+  display: block;
+  flex-shrink: 0;
+  height: 88px;
+  width: auto;
+  max-width: min(88vw, 520px);
   object-fit: contain;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  transition: transform 0.2s ease;
 }
 
-.logo:hover .logo-img,
-.logo-img:hover {
-  transform: translateY(-1px) scale(1.02);
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16),
-    0 4px 12px rgba(198, 154, 47, 0.26);
-}
-
-@media (max-width: 768px) {
-  .logo-img {
-    height: 64px !important;
-    padding: 0.15rem 0.35rem;
-    border-radius: 12px !important;
-  }
+.logo-link:hover .logo-img {
+  transform: translateY(-1px);
 }
 
 /* ================================
@@ -6725,11 +6624,6 @@ body.preload-animations header {
   background: rgba(8, 8, 8, 0.88) !important;
   border-bottom: 1px solid rgba(198, 154, 47, 0.25) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
-}
-
-body.preload-animations .logo-img {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(198, 154, 47, 0.35) !important;
 }
 
 body.preload-animations .nav-links a {
@@ -6781,11 +6675,12 @@ body.preload-animations .hero-description {
 }
 
 body.preload-animations .hero-cta {
-  background: linear-gradient(135deg, #d8b059, #b88622) !important;
+  background: #c9a227 !important;
   color: #151515 !important;
   font-weight: 700 !important;
-  border: 1px solid rgba(255, 239, 195, 0.5) !important;
-  box-shadow: 0 12px 26px rgba(184, 134, 34, 0.35) !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
 }
 
 body.preload-animations .hero-image-wrap {
@@ -6866,24 +6761,23 @@ body.preload-animations .salon-content p {
   color: #6b7280 !important;
 }
 
-/* Logo grande e bem visível */
+/* Tamanho da marca raster no header */
 .logo-img,
 body.preload-animations .logo-img {
-  height: 102px !important;
+  height: 88px !important;
   width: auto !important;
+  max-width: min(88vw, 540px) !important;
   padding: 0 !important;
-  border-radius: 0 !important;
+  object-fit: contain !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  filter: contrast(1.08) saturate(1.08) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.18)) !important;
 }
 
 @media (max-width: 768px) {
   .logo-img,
   body.preload-animations .logo-img {
-    height: 82px !important;
-    padding: 0 !important;
+    height: 72px !important;
   }
 }
 
@@ -6899,9 +6793,10 @@ body.preload-animations .nav-links a.active {
 
 .nav-links a:hover,
 body.preload-animations .nav-links a:hover {
-  background: linear-gradient(135deg, #d6ad4d, #af7f1d) !important;
-  color: #111111 !important;
-  border-color: #d6ad4d !important;
+  background: #c9a227 !important;
+  color: #ffffff !important;
+  border-color: #b8860b !important;
+  box-shadow: none !important;
 }
 
 /* Reverter cards/sections para visual claro (desfaz tema escuro) */
@@ -6910,7 +6805,8 @@ body.preload-animations .portfolio-card,
 body.preload-animations .salon-image {
   background: #ffffff !important;
   border: 1px solid #e5e7eb !important;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06),
+    0 12px 28px -12px rgba(15, 23, 42, 0.08) !important;
 }
 
 body.preload-animations .service-card h4,
@@ -6986,18 +6882,22 @@ body.preload-animations .salon-section {
     position: relative !important;
     margin-bottom: 1.25rem !important;
     padding: 0.35rem 0 0.9rem !important;
-    min-height: 72px;
+    min-height: 92px;
   }
 
   .mobile-menu-logo {
-    max-width: 220px !important;
+    max-width: min(92vw, 440px) !important;
+  }
+
+  .mobile-menu .logo-img {
+    height: 80px !important;
+    width: auto !important;
+    display: block;
+    object-fit: contain !important;
   }
 
   .mobile-logo-img {
-    height: 58px !important;
-    width: auto !important;
-    display: block;
-    object-fit: contain;
+    max-height: 80px !important;
   }
 
   .mobile-menu-close {
@@ -7018,4 +6918,54 @@ body.preload-animations .salon-section {
     padding: 0.85rem 0.95rem !important;
     font-size: 1.03rem !important;
   }
+}
+
+/* ================================
+   Carrossel (portfólio): slide e hover mais suaves
+   ================================ */
+.portfolio-carousel .carousel-track {
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.portfolio-carousel .portfolio-card {
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.55s ease !important;
+}
+
+.portfolio-carousel .portfolio-card:hover {
+  transform: translateY(-8px) rotate(0.35deg) !important;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12),
+    0 14px 36px rgba(214, 158, 46, 0.12) !important;
+  border-color: rgba(214, 158, 46, 0.26) !important;
+}
+
+.portfolio-carousel .card-image img {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.portfolio-carousel .portfolio-card:hover .card-image img {
+  transform: scale(1.035) !important;
+}
+
+.portfolio-carousel .card-overlay {
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.portfolio-carousel .overlay-content {
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.portfolio-carousel .portfolio-card::after {
+  transition: opacity 0.5s ease !important;
+}
+
+.portfolio-carousel .carousel-indicators .indicator {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.38s ease, border-color 0.38s ease !important;
+}
+
+.portfolio-carousel .carousel-indicators .indicator:hover,
+.portfolio-carousel .carousel-indicators .indicator.active {
+  transform: scale(1.12) !important;
 }

@@ -3,8 +3,8 @@
 
 const CONFIG = {
   // Credenciais do painel admin (altere em produção)
-  ADMIN_USERNAME: "admin",
-  ADMIN_PASSWORD: "altere_esta_senha",
+  ADMIN_USERNAME: "teste",
+  ADMIN_PASSWORD: "12345",
 
   // WhatsApp da profissional (DDI + DDD + número, só dígitos) — notificações de novos agendamentos
   OWNER_WHATSAPP: "5511900000000",
@@ -13,6 +13,10 @@ const CONFIG = {
   BRAND: {
     name: "Studio Unhas Demo",
     logoAlt: "Logo do estúdio de unhas",
+    /** Imagem da marca na pasta do site (ex.: logo.png ou marca.svg). Também usada como favicon da aba. */
+    logoPath: "logo.png",
+    /** Altere ao trocar o ficheiro para evitar cache antigo no browser */
+    logoCacheKey: "2",
     heroHeadline: "Unhas impecáveis com quem vive de detalhe.",
     heroDescription:
       "Alongamento, gel, blindagem, nail art e muito mais. Agende online em poucos cliques e ofereça uma experiência premium às suas clientes.",

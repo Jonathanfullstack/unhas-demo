@@ -1,54 +1,82 @@
 /**
- * Script para limpar TODOS os agendamentos do banco de dados
- * ATENÇÃO: Esta ação é IRREVERSÍVEL!
+ * Zera agendamentos e clientes no banco (SQLite local ou PostgreSQL).
+ * Não remove serviços (catálogo).
+ * Opcionalmente limpa blocked_periods se a tabela existir.
+ *
+ * Uso: npm run limpar-agendamentos
  */
 
+require("dotenv").config();
 const { query } = require("./config/database-production");
 
-async function limparAgendamentos() {
+async function tableCount(tableName) {
   try {
-    console.log("🗑️ Iniciando limpeza de agendamentos...");
-    console.log("⚠️ ATENÇÃO: Esta ação é IRREVERSÍVEL!");
+    const r = await query(`SELECT COUNT(*) as total FROM ${tableName}`);
+    const row = r.rows && r.rows[0];
+    return row ? parseInt(String(row.total), 10) : 0;
+  } catch {
+    return null;
+  }
+}
 
-    // Contar agendamentos antes
-    const countBefore = await query("SELECT COUNT(*) as total FROM appointments");
-    const totalBefore = parseInt(countBefore.rows[0].total);
-    console.log(`📊 Agendamentos encontrados: ${totalBefore}`);
+async function safeDeleteAll(tableName) {
+  try {
+    await query(`DELETE FROM ${tableName}`);
+    return true;
+  } catch (err) {
+    console.warn(`⚠️ Não foi possível limpar "${tableName}":`, err.message);
+    return false;
+  }
+}
 
-    if (totalBefore === 0) {
-      console.log("✅ Nenhum agendamento para remover. Banco já está limpo.");
-      return;
+async function limparAgendamentosEClientes() {
+  try {
+    console.log("🗑️  Zerando agendamentos e clientes...");
+    console.log("⚠️  Esta ação é irreversível.\n");
+
+    const aptBefore = await tableCount("appointments");
+    const cliBefore = await tableCount("clients");
+    const blkBefore = await tableCount("blocked_periods");
+
+    if (aptBefore !== null) {
+      console.log(`📊 Agendamentos: ${aptBefore}`);
+    }
+    if (cliBefore !== null) {
+      console.log(`📊 Clientes: ${cliBefore}`);
+    }
+    if (blkBefore !== null) {
+      console.log(`📊 Bloqueios de agenda: ${blkBefore}`);
     }
 
-    // Confirmar antes de deletar
-    console.log(`⚠️ Você está prestes a deletar ${totalBefore} agendamentos!`);
-    console.log("⚠️ Esta ação não pode ser desfeita!");
-    
-    // Deletar todos os agendamentos
-    console.log("🗑️ Deletando agendamentos...");
-    const result = await query("DELETE FROM appointments");
-    
-    console.log(`✅ ${totalBefore} agendamentos removidos com sucesso!`);
-    
-    // Verificar se foi limpo
-    const countAfter = await query("SELECT COUNT(*) as total FROM appointments");
-    const totalAfter = parseInt(countAfter.rows[0].total);
-    console.log(`📊 Agendamentos restantes: ${totalAfter}`);
-    
-    if (totalAfter === 0) {
-      console.log("✅ Banco de dados limpo com sucesso!");
-    } else {
-      console.warn(`⚠️ Ainda há ${totalAfter} agendamentos no banco.`);
+    await safeDeleteAll("appointments");
+    console.log("✅ Tabela appointments limpa.");
+
+    await safeDeleteAll("clients");
+    console.log("✅ Tabela clients limpa.");
+
+    if (blkBefore !== null) {
+      await safeDeleteAll("blocked_periods");
+      console.log("✅ Tabela blocked_periods limpa.");
     }
+
+    const aptAfter = await tableCount("appointments");
+    const cliAfter = await tableCount("clients");
+
+    console.log("\n📊 Após a limpeza:");
+    console.log(
+      `   Agendamentos: ${aptAfter === null ? "?" : aptAfter} | Clientes: ${cliAfter === null ? "?" : cliAfter}`,
+    );
+    console.log(
+      "\nℹ️  Cache no navegador (localStorage): recarregue o painel ou limpe os dados do site se ainda vir listas antigas.",
+    );
+    console.log("✅ Concluído.\n");
 
     process.exit(0);
   } catch (error) {
-    console.error("❌ Erro ao limpar agendamentos:", error);
-    console.error("❌ Stack trace:", error.stack);
+    console.error("❌ Erro:", error.message);
+    console.error(error.stack);
     process.exit(1);
   }
 }
 
-// Executar
-limparAgendamentos();
-
+limparAgendamentosEClientes();

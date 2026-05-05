@@ -95,7 +95,8 @@ function showInstructions() {
 
   console.log("6. 🌐 Acessar aplicação:");
   console.log("   Frontend: http://localhost:3000");
-  console.log("   Admin: http://localhost:3000/admin.html");
+  console.log("   Login admin: http://localhost:3000/admin.html");
+  console.log("   Painel admin: http://localhost:3000/admin-dashboard.html");
   console.log("   API: http://localhost:3000/api\n");
 
   console.log("📚 Para mais informações, consulte README_NODEJS.md");

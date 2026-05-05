@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel administrativo — Nail Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=2.9-flat-buttons" />
+    <link rel="stylesheet" href="theme-elegant.css?v=15" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="config.js"></script>
+    <script src="apply-brand.js?v=1"></script>
+  </head>
+  <body class="theme-elegant admin-body admin-dashboard-page">
+    <header>
+      <nav>
+        <a href="index.html" class="logo logo-link">
+          <img
+            src="logo.png"
+            alt=""
+            class="logo-img brand-logo-img"
+            data-brand-logo-alt
+          />
+        </a>
+        <div class="nav-links">
+          <a href="index.html">Página Inicial</a>
+
+          <a href="admin-dashboard.html" class="active">Painel</a>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <button class="hamburger-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Menu Mobile - Novo Design (FORA do header para overlay total) -->
+    <div class="mobile-menu">
+      <div class="mobile-menu-header">
+        <div class="mobile-menu-logo">
+          <div class="logo-link logo-link--drawer">
+            <img
+              src="logo.png"
+              alt=""
+              class="logo-img mobile-logo-img brand-logo-img"
+              data-brand-logo-alt
+            />
+          </div>
+        </div>
+        <button class="mobile-menu-close" onclick="clinica.closeMobileMenu()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="mobile-menu-links">
+        <a href="index.html" onclick="clinica.closeMobileMenu()">
+          <i class="fas fa-home"></i>
+          Página Inicial
+        </a>
+        <a href="admin-dashboard.html" onclick="clinica.closeMobileMenu()" class="active">
+          <i class="fas fa-cog"></i>
+          Painel
+        </a>
+      </div>
+    </div>
+
+    <main class="adm-main-outer">
+      <div class="adm-layout">
+        <aside class="adm-sidebar" aria-label="Menu do painel">
+          <p class="adm-sidebar-label">Painel</p>
+          <nav class="adm-sidebar-nav">
+            <button type="button" class="tab-btn adm-side-tab active" data-tab="appointments">
+              <i class="far fa-calendar-days" aria-hidden="true"></i>
+              <span>Agendamentos</span>
+            </button>
+            <button type="button" class="tab-btn adm-side-tab" data-tab="finances">
+              <i class="fas fa-chart-line" aria-hidden="true"></i>
+              <span>Finanças</span>
+            </button>
+            <button type="button" class="tab-btn adm-side-tab" data-tab="clients">
+              <i class="far fa-user" aria-hidden="true"></i>
+              <span>Clientes</span>
+            </button>
+            <button type="button" class="tab-btn adm-side-tab" data-tab="blocked-periods">
+              <i class="far fa-calendar-xmark" aria-hidden="true"></i>
+              <span>Bloqueios</span>
+            </button>
+          </nav>
+        </aside>
+
+        <div class="adm-content-col">
+          <header class="adm-dash-toolbar">
+            <div class="adm-dash-brand">
+              <div class="adm-dash-logo-ring">
+                <img
+                  src="logo.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="adm-dash-logo-img brand-logo-img"
+                  data-brand-logo-alt
+                />
+              </div>
+              <div class="adm-dash-brand-text">
+                <strong id="brandDashTitle" class="adm-dash-brand-name">Studio</strong>
+                <span class="adm-dash-brand-sub">Painel administrativo</span>
+              </div>
+            </div>
+            <div class="adm-dash-toolbar-actions">
+              <span class="adm-chip-admin"><i class="far fa-user" aria-hidden="true"></i> Admin</span>
+              <button type="button" id="logoutBtn" class="adm-logout-icon" title="Sair">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+              </button>
+            </div>
+          </header>
+
+          <div class="adm-stats-outer">
+            <div class="stats-grid adm-stats-grid">
+              <div class="stat-card adm-stat-card">
+                <span class="adm-stat-trend" aria-hidden="true">+2</span>
+                <div class="adm-stat-icon" aria-hidden="true"><i class="far fa-calendar-check"></i></div>
+                <div class="adm-stat-copy">
+                  <h3>Hoje</h3>
+                  <p id="todayCount">0</p>
+                  <span class="adm-stat-unit">agendamentos</span>
+                </div>
+              </div>
+              <div class="stat-card adm-stat-card">
+                <span class="adm-stat-trend" aria-hidden="true">+15%</span>
+                <div class="adm-stat-icon" aria-hidden="true"><i class="fas fa-arrow-trend-up"></i></div>
+                <div class="adm-stat-copy">
+                  <h3>Semana</h3>
+                  <p id="weekCount">0</p>
+                  <span class="adm-stat-unit">agendamentos</span>
+                </div>
+              </div>
+              <div class="stat-card adm-stat-card">
+                <span class="adm-stat-trend" aria-hidden="true">+8</span>
+                <div class="adm-stat-icon" aria-hidden="true"><i class="fas fa-users"></i></div>
+                <div class="adm-stat-copy">
+                  <h3>Clientes</h3>
+                  <p id="totalClients">0</p>
+                  <span class="adm-stat-unit">cadastrados</span>
+                </div>
+              </div>
+              <div class="stat-card adm-stat-card">
+                <span class="adm-stat-trend" aria-hidden="true">+12%</span>
+                <div class="adm-stat-icon" aria-hidden="true"><i class="fas fa-star"></i></div>
+                <div class="adm-stat-copy">
+                  <h3>Serviços</h3>
+                  <p id="totalServices">0</p>
+                  <span class="adm-stat-unit">disponíveis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section id="adminDashboard" class="admin-dashboard adm-panel">
+            <div class="tabs adm-tabs-scroll">
+              <button type="button" class="tab-btn active" data-tab="appointments">
+                Agendamentos
+              </button>
+              <button type="button" class="tab-btn" data-tab="finances">Finanças</button>
+              <button type="button" class="tab-btn" data-tab="clients">Clientes</button>
+              <button type="button" class="tab-btn" data-tab="blocked-periods">Bloqueios</button>
+            </div>
+
+            <div id="appointmentsTab" class="tab-content active">
+              <div class="tab-header adm-tab-header">
+                <div class="filters adm-filters-toolbar">
+                  <div class="adm-filter adm-filter-search">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <input
+                      type="text"
+                      id="searchAppointment"
+                      placeholder="Buscar cliente ou serviço…"
+                      aria-label="Buscar por nome ou telefone"
+                    />
+                  </div>
+                  <div class="adm-filter adm-filter-date">
+                    <i class="far fa-calendar" aria-hidden="true"></i>
+                    <input type="date" id="filterDate" aria-label="Filtrar por data" />
+                  </div>
+                  <div class="adm-filter adm-filter-select">
+                    <i class="fas fa-sliders" aria-hidden="true"></i>
+                    <select id="filterStatus" aria-label="Status">
+                      <option value="">Todos os status</option>
+                      <option value="confirmed">Confirmados</option>
+                      <option value="completed">Concluídos</option>
+                      <option value="cancelled">Cancelados</option>
+                      <option value="today">Hoje</option>
+                    </select>
+                  </div>
+                  <div class="adm-filter adm-filter-select adm-filter-service-wrap">
+                    <i class="fas fa-list-ul" aria-hidden="true"></i>
+                    <select id="filterService" aria-label="Serviço">
+                      <option value="">Todos os serviços</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div id="appointmentsList" class="appointments-list adm-appt-list"></div>
+            </div>
+
+        <!-- Finances Tab -->
+        <div id="financesTab" class="tab-content">
+          <div class="tab-header">
+            <h3>💰 Painel Financeiro</h3>
+            <div class="finance-filters">
+              <select id="financePeriod">
+                <option value="today">Hoje</option>
+                <option value="week">Esta Semana</option>
+                <option value="month">Este Mês</option>
+                <option value="year">Este Ano</option>
+                <option value="custom">Personalizado</option>
+              </select>
+              <input type="date" id="financeStartDate" style="display: none" />
+              <input type="date" id="financeEndDate" style="display: none" />
+              <button id="updateFinanceBtn" class="btn-primary">
+                Atualizar
+              </button>
+            </div>
+          </div>
+
+          <!-- Financial Summary -->
+          <div class="finance-summary">
+            <div class="finance-card">
+              <h4>📈 Receita Total</h4>
+              <p class="finance-amount" id="totalRevenue">R$ 0,00</p>
+              <span class="finance-period" id="revenuePeriod">Hoje</span>
+            </div>
+            <div class="finance-card">
+              <h4>📊 Agendamentos</h4>
+              <p class="finance-amount" id="totalAppointments">0</p>
+              <span class="finance-period" id="appointmentsPeriod">Hoje</span>
+            </div>
+            <div class="finance-card">
+              <h4>🎯 Ticket Médio</h4>
+              <p class="finance-amount" id="averageTicket">R$ 0,00</p>
+              <span class="finance-period" id="ticketPeriod">Hoje</span>
+            </div>
+            <div class="finance-card">
+              <h4>⭐ Serviço Top</h4>
+              <p class="finance-amount" id="topService">-</p>
+              <span class="finance-period" id="topServicePeriod">Hoje</span>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="charts-section">
+            <div class="chart-container">
+              <h4>📊 Receita por Período</h4>
+              <canvas id="revenueChart" width="400" height="200"></canvas>
+            </div>
+            <div class="chart-container">
+              <h4>🍰 Serviços por Lucratividade</h4>
+              <canvas id="servicesChart" width="400" height="200"></canvas>
+            </div>
+          </div>
+
+          <!-- Daily Breakdown -->
+          <div class="daily-breakdown">
+            <h4>📅 Detalhamento Diário</h4>
+            <div class="breakdown-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Agendamentos</th>
+                    <th>Receita</th>
+                    <th>Ticket Médio</th>
+                    <th>Serviços</th>
+                  </tr>
+                </thead>
+                <tbody id="dailyBreakdownBody">
+                  <!-- Dados serão carregados dinamicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Services Tab - REMOVIDO TEMPORARIAMENTE -->
+        <!-- <div id="servicesTab" class="tab-content">
+          <div class="tab-header">
+            <h3>Gestão de Serviços</h3>
+            <button id="addServiceBtn" class="btn-primary">
+              + Novo Serviço
+            </button>
+          </div>
+          <div id="servicesList" class="services-list">
+            Serviços são gerenciados diretamente no código para simplificar o sistema
+          </div>
+        </div> -->
+
+        <!-- Blocked Periods Tab -->
+        <div id="blocked-periodsTab" class="tab-content">
+          <div class="tab-header">
+            <h3>🚫 Períodos Bloqueados</h3>
+            <button id="addBlockedPeriodBtn" class="btn-primary">
+              + Novo Bloqueio
+            </button>
+          </div>
+
+          <div class="blocked-periods-list" id="blockedPeriodsList">
+            <!-- Períodos bloqueados serão carregados aqui -->
+          </div>
+        </div>
+
+        <!-- Clients Tab -->
+        <div id="clientsTab" class="tab-content">
+          <div class="tab-header">
+            <h3>Gestão de Clientes</h3>
+            <input
+              type="text"
+              id="searchClient"
+              placeholder="Buscar por nome ou telefone"
+            />
+          </div>
+          <div id="clientsList" class="clients-list">
+            <!-- Clientes serão carregados dinamicamente -->
+          </div>
+        </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal for Service Management - REMOVIDO TEMPORARIAMENTE -->
+    <!-- <div id="serviceModal" class="modal">
+      <div class="modal-content">
+        <span class="text" id="modalTitle">Novo Serviço</span>
+        <form id="serviceForm">
+          <input type="hidden" id="serviceId" name="serviceId" />
+          <div class="form-group">
+            <label for="serviceName">Nome do Serviço:</label>
+            <input type="text" id="serviceName" name="serviceName" required />
+          </div>
+          <div class="form-group">
+            <label for="serviceDuration">Duração (minutos):</label>
+            <input
+              type="number"
+              id="serviceId" name="serviceDuration" required min="15" step="15"
+            />
+          </div>
+          <div class="form-group">
+            <label for="servicePrice">Preço (R$):</label>
+            <input
+              type="number"
+              id="servicePrice"
+              name="servicePrice"
+              required
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <div class="form-group">
+            <label for="serviceDescription">Descrição:</label>
+            <textarea
+              id="serviceDescription"
+              name="serviceDescription"
+              rows="3"
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Salvar</button>
+        </form>
+      </div>
+    </div> -->
+
+    <footer>
+      <p id="brandFooter">© 2026 Studio Unhas Demo.</p>
+    </footer>
+
+    <!-- Modal de Confirmação Customizado -->
+    <div id="customConfirmModal" class="custom-confirm-modal">
+      <div class="confirm-dialog">
+        <div class="confirm-header">
+          <div class="confirm-icon">⚠️</div>
+          <h3 class="confirm-title" id="confirmTitle">Confirmar Ação</h3>
+        </div>
+        <div class="confirm-content">
+          <p class="confirm-message" id="confirmMessage">
+            Tem certeza que deseja realizar esta ação?
+          </p>
+          <div class="confirm-actions">
+            <button
+              id="confirmCancelBtn"
+              class="confirm-btn confirm-btn-secondary"
+            >
+              Cancelar
+            </button>
+            <button id="confirmOkBtn" class="confirm-btn confirm-btn-primary">
+              Confirmar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=2.0.11-admin-split-dashboard"></script>
+  </body>
+</html>

@@ -182,6 +182,17 @@ class NailStudioAgendaApp {
     }
   }
 
+  /** Painel completo (sem formulário de login) — admin-dashboard.html */
+  isAdminDashboardRoute() {
+    return (window.location.pathname || "").includes("admin-dashboard.html");
+  }
+
+  /** Apenas tela de entrada — admin.html */
+  isAdminLoginRoute() {
+    const p = window.location.pathname || "";
+    return p.includes("admin.html") && !p.includes("admin-dashboard.html");
+  }
+
   // Carregar dados da API Python
   async loadData() {
     try {
@@ -515,8 +526,13 @@ class NailStudioAgendaApp {
           break;
 
         case "admin.html":
-          console.log("👨‍💼 Carregando página admin...");
+          console.log("👨‍💼 Carregando página de login admin...");
           await this.loadAdminPage();
+          break;
+
+        case "admin-dashboard.html":
+          console.log("👨‍💼 Carregando painel administrativo...");
+          await this.loadAdminDashboardPage();
           break;
 
         default:
@@ -561,45 +577,31 @@ class NailStudioAgendaApp {
     console.log("✅ [loadHomePage] Página inicial carregada!");
   }
 
-  // Página administrativa
+  // Página só de login — painel fica em admin-dashboard.html
   async loadAdminPage() {
     try {
-      console.log("👨‍💼 Carregando página administrativa...");
-
-      // Primeiro verificar se já está autenticado
-      this.checkAdminAuth();
-
-      // Carregar dashboard admin
-      await this.loadAdminDashboard();
-
-      console.log("✅ Página administrativa carregada!");
+      console.log("👨‍💼 Carregando página de login admin...");
+      if (sessionStorage.getItem("admin_authenticated")) {
+        window.location.replace("admin-dashboard.html");
+        return;
+      }
+      this.showLoginForm();
+      console.log("✅ Página de login admin pronta!");
     } catch (error) {
-      console.error("❌ Erro ao carregar página administrativa:", error);
+      console.error("❌ Erro ao carregar página de login admin:", error);
     }
   }
 
-  // Verifica autenticação admin
-  checkAdminAuth() {
+  async loadAdminDashboardPage() {
     try {
-      console.log("🔐 Verificando autenticação admin...");
-
-      const isAuthenticated = sessionStorage.getItem("admin_authenticated");
-      console.log("🔐 Status de autenticação:", isAuthenticated);
-
-      if (isAuthenticated) {
-        console.log("✅ Admin autenticado, mostrando dashboard");
-        this.showAdminDashboard();
-      } else {
-        console.log("❌ Admin não autenticado, mostrando formulário de login");
-        // Garantir que o formulário de login esteja visível
-        this.showLoginForm();
+      if (!sessionStorage.getItem("admin_authenticated")) {
+        window.location.replace("admin.html");
+        return;
       }
-
-      console.log("✅ Verificação de autenticação concluída!");
+      await this.loadAdminDashboard();
+      console.log("✅ Painel administrativo carregado!");
     } catch (error) {
-      console.error("❌ Erro ao verificar autenticação admin:", error);
-      // Em caso de erro, mostrar formulário de login
-      this.showLoginForm();
+      console.error("❌ Erro ao carregar painel administrativo:", error);
     }
   }
 
@@ -667,65 +669,25 @@ class NailStudioAgendaApp {
     }
   }
 
-  // Mostra dashboard admin
-  showAdminDashboard() {
-    try {
-      console.log("👨‍💼 Mostrando dashboard admin...");
-
-      const loginSection = document.getElementById("loginSection");
-      const adminDashboard = document.getElementById("adminDashboard");
-
-      console.log("🔍 Elementos encontrados:");
-      console.log("- loginSection:", loginSection);
-      console.log("- adminDashboard:", adminDashboard);
-
-      if (loginSection) {
-        loginSection.style.display = "none";
-        console.log("✅ Formulário de login ocultado");
-      } else {
-        console.error("❌ Elemento loginSection não encontrado!");
-        alert("Erro: Elemento de login não encontrado!");
-        return;
-      }
-
-      if (adminDashboard) {
-        adminDashboard.style.display = "block";
-        console.log("✅ Dashboard admin exibido");
-      } else {
-        console.error("❌ Elemento adminDashboard não encontrado!");
-        alert("Erro: Dashboard admin não encontrado!");
-        return;
-      }
-
-      sessionStorage.setItem("admin_authenticated", "true");
-      console.log("✅ Dashboard admin configurado!");
-
-      // Tentar carregar o dashboard
-      try {
-        this.loadAdminDashboard();
-        console.log("✅ Dashboard carregado com sucesso!");
-      } catch (error) {
-        console.error("❌ Erro ao carregar dashboard:", error);
-      }
-    } catch (error) {
-      console.error("❌ Erro ao mostrar dashboard admin:", error);
-      alert("Erro ao mostrar dashboard: " + error.message);
-    }
-  }
-
-  // Esconde dashboard admin
+  // Esconde dashboard admin / logout
   hideAdminDashboard() {
-    document.getElementById("loginSection").style.display = "flex";
-    document.getElementById("adminDashboard").style.display = "none";
-    sessionStorage.removeItem("admin_authenticated");
-
-    // Limpar intervalo de atualização automática
     if (this.autoRefreshInterval) {
       clearInterval(this.autoRefreshInterval);
       this.autoRefreshInterval = null;
       this.isRefreshing = false;
       console.log("🛑 Atualização automática parada");
     }
+    sessionStorage.removeItem("admin_authenticated");
+
+    if (this.isAdminDashboardRoute()) {
+      window.location.href = "admin.html";
+      return;
+    }
+
+    const loginSection = document.getElementById("loginSection");
+    const adminDashboard = document.getElementById("adminDashboard");
+    if (loginSection) loginSection.style.display = "flex";
+    if (adminDashboard) adminDashboard.style.display = "none";
   }
 
   // Mostra formulário de login
@@ -1124,7 +1086,7 @@ class NailStudioAgendaApp {
         }
 
         this.showNotification(
-          "Agendamento realizado! WhatsApp aberto para enviar a confirmação à empreendedora (Izabela).",
+          "Agendamento realizado! WhatsApp aberto para enviar a confirmação à empreendedora.",
           "success",
           "Parabéns! 🎉",
         );
@@ -1218,9 +1180,10 @@ class NailStudioAgendaApp {
         username === CONFIG.ADMIN_USERNAME &&
         password === CONFIG.ADMIN_PASSWORD
       ) {
-        console.log("✅ Credenciais corretas! Mostrando dashboard...");
-        this.showAdminDashboard();
+        console.log("✅ Credenciais corretas! Redirecionando ao painel...");
+        sessionStorage.setItem("admin_authenticated", "true");
         e.target.reset();
+        window.location.href = "admin-dashboard.html";
       } else {
         console.log("❌ Credenciais incorretas!");
         this.showNotification(
@@ -1252,7 +1215,7 @@ class NailStudioAgendaApp {
     try {
       console.log(`🔄 Trocando para aba: ${tabName}`);
 
-      // Remove active de todas as abas
+      // Remove active de todas as abas (sidebar + barra + bottom podem repetir data-tab)
       document
         .querySelectorAll(".tab-btn")
         .forEach((btn) => btn.classList.remove("active"));
@@ -1260,11 +1223,12 @@ class NailStudioAgendaApp {
         .querySelectorAll(".tab-content")
         .forEach((content) => content.classList.remove("active"));
 
-      // Verificar se a aba existe antes de ativar
-      const tabButton = document.querySelector(`[data-tab="${tabName}"]`);
+      const tabButtons = document.querySelectorAll(
+        `.tab-btn[data-tab="${tabName}"]`,
+      );
       const tabContent = document.getElementById(`${tabName}Tab`);
 
-      if (!tabButton) {
+      if (!tabButtons.length) {
         console.error(`❌ Botão da aba ${tabName} não encontrado`);
         return;
       }
@@ -1274,8 +1238,7 @@ class NailStudioAgendaApp {
         return;
       }
 
-      // Ativa aba selecionada
-      tabButton.classList.add("active");
+      tabButtons.forEach((btn) => btn.classList.add("active"));
       tabContent.classList.add("active");
 
       // Carrega conteúdo específico da aba
@@ -2267,7 +2230,7 @@ class NailStudioAgendaApp {
 
       // Forçar busca de serviços diretamente do banco no admin
       let services;
-      if (window.location.pathname.includes("admin.html")) {
+      if (this.isAdminDashboardRoute()) {
         console.log(
           "🔍 Admin detectado - buscando serviços diretamente do banco...",
         );
@@ -2291,7 +2254,7 @@ class NailStudioAgendaApp {
       }
 
       // Verificar e marcar agendamentos passados como concluídos APENAS no admin
-      if (window.location.pathname.includes("admin.html")) {
+      if (this.isAdminDashboardRoute()) {
         await this.autoCompletePastAppointments(appointments);
       }
 
@@ -2393,7 +2356,7 @@ class NailStudioAgendaApp {
     try {
       console.log("🔄 Forçando atualização de serviços no admin...");
 
-      if (!window.location.pathname.includes("admin.html")) {
+      if (!this.isAdminDashboardRoute()) {
         console.log("ℹ️ Não é página admin, pulando atualização forçada");
         return;
       }
@@ -2494,7 +2457,7 @@ class NailStudioAgendaApp {
         );
 
         // Mostrar notificação visual APENAS no painel admin
-        if (window.location.pathname.includes("admin.html")) {
+        if (this.isAdminDashboardRoute()) {
           this.showAutoCompletionNotification(updatedCount);
           await this.loadAdminDashboard();
         }
@@ -3218,22 +3181,22 @@ class NailStudioAgendaApp {
 
       // Criar header com contadores (clicáveis) - SEMPRE visível
       const headerHTML = `
-        <div class="appointments-header">
-          <div class="status-summary">
-            <span class="status-badge confirmed clickable" data-status="confirmed" title="Clique para filtrar apenas confirmados">
-              Confirmados: ${statusCounts.confirmed}
+        <div class="appointments-header adm-appt-summary">
+          <div class="status-summary adm-status-chips">
+            <span class="status-badge confirmed clickable" data-status="confirmed" title="Filtrar confirmados">
+              Confirmados · ${statusCounts.confirmed}
             </span>
-            <span class="status-badge completed clickable" data-status="completed" title="Clique para filtrar apenas concluídos">
-              Concluídos: ${statusCounts.completed}
+            <span class="status-badge completed clickable" data-status="completed" title="Filtrar concluídos">
+              Concluídos · ${statusCounts.completed}
             </span>
-            <span class="status-badge cancelled clickable" data-status="cancelled" title="Clique para filtrar apenas cancelados">
-              Cancelados: ${statusCounts.cancelled}
+            <span class="status-badge cancelled clickable" data-status="cancelled" title="Filtrar cancelados">
+              Cancelados · ${statusCounts.cancelled}
             </span>
-            <span class="status-badge today clickable" data-status="today" title="Clique para filtrar apenas hoje">
-              Hoje: ${statusCounts.today}
+            <span class="status-badge today clickable" data-status="today" title="Filtrar hoje">
+              Hoje · ${statusCounts.today}
             </span>
-            <button class="clear-filters-btn" onclick="clinica.clearAllFilters()" title="Limpar todos os filtros">
-              🧹 Limpar Filtros
+            <button type="button" class="clear-filters-btn adm-clear-filters" onclick="clinica.clearAllFilters()" title="Limpar filtros">
+              Limpar filtros
             </button>
           </div>
         </div>
@@ -3251,7 +3214,11 @@ class NailStudioAgendaApp {
 
         container.innerHTML =
           headerHTML +
-          '<div class="no-appointments-message"><p class="text-center" style="padding: 40px; color: #666; font-size: 16px;">📅 Nenhum agendamento encontrado.</p><p class="text-center" style="color: #999; font-size: 14px;">Os agendamentos aparecerão aqui quando forem criados.</p></div>';
+          `<div class="no-appointments-message adm-empty-state">
+            <div class="adm-empty-icon" aria-hidden="true"><i class="far fa-calendar-xmark"></i></div>
+            <p class="adm-empty-title">Nenhum agendamento encontrado</p>
+            <p class="adm-empty-text">Os agendamentos aparecerão aqui quando forem criados.</p>
+          </div>`;
 
         console.log(
           "✅ [displayAdminAppointments] Mensagem de 'nenhum agendamento' exibida",
@@ -3272,63 +3239,69 @@ class NailStudioAgendaApp {
           const isCancelled = normalizedStatus === "cancelled";
 
           return `
-              <div class="appointment-item ${isCancelled ? "cancelled" : ""}">
-                  <div class="appointment-info">
-                      <h4>${apt.name || "Sem nome"}</h4>
-                      <p><strong>Serviço:</strong> ${
-                        apt.service_name ||
-                        apt.serviceName ||
-                        "Serviço não encontrado"
-                      }</p>
-                      <p><strong>📅 Data do Serviço:</strong> <span class="service-date">${this.formatServiceDate(
-                        apt.date,
-                      )}</span></p>
-                      <p><strong>🕐 Horário:</strong> ${apt.time || "N/A"}</p>
-                      <p><strong>📱 Telefone:</strong> ${apt.phone || "N/A"}</p>
-                      <p><strong>Status:</strong> <span class="appointment-status status-${normalizedStatus}">${this.getStatusText(
+              <article class="appointment-item adm-appt-card ${isCancelled ? "cancelled" : ""}">
+                <header class="adm-appt-head">
+                  <div class="adm-appt-who">
+                    <h4 class="adm-appt-name">${apt.name || "Sem nome"}</h4>
+                    <p class="adm-appt-service">${
+                      apt.service_name ||
+                      apt.serviceName ||
+                      "Serviço não encontrado"
+                    }</p>
+                  </div>
+                  <span class="appointment-status adm-appt-badge status-${normalizedStatus}">${this.getStatusText(
             normalizedStatus,
-          )}</span></p>
-                      ${
-                        apt.created_at || apt.createdAt
-                          ? `<p><strong>📝 Agendado em:</strong> <small>${this.formatCreationDate(
-                              apt.created_at || apt.createdAt,
-                            )}</small></p>`
-                          : ""
-                      }
-                      ${
-                        apt.notes
-                          ? `<p><strong>Observações:</strong> ${apt.notes}</p>`
-                          : ""
-                      }
-                  </div>
-                  <div class="appointment-actions">
-                      <button onclick="clinica.openWhatsAppConfirmation('${
-                        apt.phone || ""
-                      }', '${apt.name || ""}', '${
-            apt.service_name || apt.serviceName || "Serviço não encontrado"
-          }', '${apt.date || ""}', '${
-            apt.time || ""
-          }')" class="btn-whatsapp" title="Enviar confirmação via WhatsApp">
-                          📱 WhatsApp
-                      </button>
-                      <select onchange="clinica.changeAppointmentStatus(${
-                        apt.id
-                      }, this.value)">
-                          <option value="confirmed" ${
-                            normalizedStatus === "confirmed" ? "selected" : ""
-                          }>Confirmado</option>
-                          <option value="completed" ${
-                            normalizedStatus === "completed" ? "selected" : ""
-                          }>Concluído</option>
-                          <option value="cancelled" ${
-                            normalizedStatus === "cancelled" ? "selected" : ""
-                          }>Cancelado</option>
-                      </select>
-                      <button onclick="clinica.deleteAppointment(${
-                        apt.id
-                      })" class="btn-cancel">Excluir</button>
-                  </div>
-              </div>
+          )}</span>
+                </header>
+                <div class="adm-appt-meta">
+                  <span class="adm-appt-meta-item"><i class="far fa-calendar" aria-hidden="true"></i>${this.formatServiceDate(
+                    apt.date,
+                  )}</span>
+                  <span class="adm-appt-meta-item"><i class="far fa-clock" aria-hidden="true"></i>${apt.time || "—"}</span>
+                  <span class="adm-appt-meta-item"><i class="fas fa-phone" aria-hidden="true"></i>${apt.phone || "—"}</span>
+                </div>
+                ${
+                  apt.created_at || apt.createdAt
+                    ? `<p class="adm-appt-created"><small>Agendado em ${this.formatCreationDate(
+                        apt.created_at || apt.createdAt,
+                      )}</small></p>`
+                    : ""
+                }
+                ${
+                  apt.notes
+                    ? `<p class="adm-appt-notes">${apt.notes}</p>`
+                    : ""
+                }
+                <footer class="appointment-actions adm-appt-actions">
+                  <select class="adm-status-select" aria-label="Alterar status" onchange="clinica.changeAppointmentStatus(${
+                    apt.id
+                  }, this.value)">
+                    <option value="confirmed" ${
+                      normalizedStatus === "confirmed" ? "selected" : ""
+                    }>Confirmado</option>
+                    <option value="completed" ${
+                      normalizedStatus === "completed" ? "selected" : ""
+                    }>Concluído</option>
+                    <option value="cancelled" ${
+                      normalizedStatus === "cancelled" ? "selected" : ""
+                    }>Cancelado</option>
+                  </select>
+                  <button type="button" onclick='clinica.openWhatsAppConfirmation(${JSON.stringify(
+                    apt.phone || "",
+                  )}, ${JSON.stringify(apt.name || "")}, ${JSON.stringify(
+            apt.service_name ||
+              apt.serviceName ||
+              "Serviço não encontrado",
+          )}, ${JSON.stringify(apt.date || "")}, ${JSON.stringify(
+            apt.time || "",
+          )})' class="btn-whatsapp adm-btn-wa" title="WhatsApp">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                  </button>
+                  <button type="button" onclick="clinica.deleteAppointment(${apt.id})" class="btn-cancel adm-btn-del" title="Excluir">
+                    <i class="far fa-trash-alt" aria-hidden="true"></i>
+                  </button>
+                </footer>
+              </article>
           `;
         })
         .join("");
@@ -3681,8 +3654,7 @@ class NailStudioAgendaApp {
       const slideWidth = cardRect.width + 32; // largura real do card + gap
       const translateX = -this.currentSlide * slideWidth;
 
-      // Aplicar transformação com transição suave
-      this.carouselTrack.style.transition = "transform 0.5s ease-in-out";
+      // Transição do slide: definida em CSS (.portfolio-carousel .carousel-track)
       this.carouselTrack.style.transform = `translateX(${translateX}px)`;
 
       // Atualizar indicadores
@@ -4346,16 +4318,16 @@ Você confirma que irá comparecer?`;
 
         console.error("❌ Erro da API:", errorData);
 
-        // Sempre abrir WhatsApp para a Izabela com os dados do cliente (não para o número do cliente)
+        // Abrir WhatsApp para o dono do negócio com os dados do cliente (não para o número do cliente)
         try {
-          const urlIzabela = this.getWhatsAppUrlForOwner(appointment);
-          window.open(urlIzabela, "_blank");
+          const ownerWhatsAppUrl = this.getWhatsAppUrlForOwner(appointment);
+          window.open(ownerWhatsAppUrl, "_blank");
           console.log(
-            "📱 WhatsApp aberto para Izabela (fallback - API falhou)",
+            "📱 WhatsApp aberto para o estabelecimento (fallback - API falhou)",
           );
         } catch (urlErr) {
           console.warn(
-            "⚠️ Não foi possível abrir WhatsApp para Izabela:",
+            "⚠️ Não foi possível abrir WhatsApp para o estabelecimento:",
             urlErr,
           );
         }
@@ -4363,7 +4335,7 @@ Você confirma que irá comparecer?`;
         // Conflito de horário: mensagem específica
         if (errorData.conflict) {
           this.showNotification(
-            "Este horário já está ocupado. O WhatsApp foi aberto para a Izabela com os dados. Escolha outro horário e tente novamente.",
+            "Este horário já está ocupado. O WhatsApp foi aberto para o estabelecimento com os dados. Escolha outro horário e tente novamente.",
             "error",
             "Ops! 😅",
           );
@@ -4388,9 +4360,9 @@ Você confirma que irá comparecer?`;
           };
         }
 
-        // Outros erros (ex.: banco indisponível): avisar mas já abrimos o WhatsApp para Izabela
+        // Outros erros (ex.: banco indisponível): avisar mas já abrimos o WhatsApp para o estabelecimento
         this.showNotification(
-          "Não foi possível salvar no sistema. O WhatsApp foi aberto para a Izabela com os dados do agendamento — envie a mensagem para ela e tente novamente mais tarde.",
+          "Não foi possível salvar no sistema. O WhatsApp foi aberto com os dados do agendamento — envie a mensagem pelo WhatsApp e tente novamente mais tarde.",
           "warning",
           "Atenção",
         );
@@ -4418,15 +4390,15 @@ Você confirma que irá comparecer?`;
       // Extrair dados do agendamento (pode estar em responseData.appointment ou responseData diretamente)
       const savedAppointment = responseData.appointment || responseData;
 
-      // Abrir WhatsApp só para a Izabela (empreendedora), com dados do cliente — nunca para o número do cliente
-      const urlIzabela =
+      // WhatsApp para o dono do negócio (empreendedora), com dados do cliente — nunca para o número do cliente
+      const ownerWhatsAppUrl =
         responseData.whatsapp_reminder && responseData.whatsapp_reminder.url
           ? responseData.whatsapp_reminder.url
           : this.getWhatsAppUrlForOwner(savedAppointment || appointment);
       setTimeout(() => {
-        window.open(urlIzabela, "_blank");
+        window.open(ownerWhatsAppUrl, "_blank");
         console.log(
-          "✅ WhatsApp aberto para a Izabela com os dados do agendamento.",
+          "✅ WhatsApp aberto para o estabelecimento com os dados do agendamento.",
         );
       }, 500);
 
@@ -4530,7 +4502,7 @@ Você confirma que irá comparecer?`;
       );
 
       // Atualizar estatísticas se estiver no painel admin
-      if (window.location.pathname.includes("admin.html")) {
+      if (this.isAdminDashboardRoute()) {
         try {
           await this.updateStatistics();
           await this.loadClientsTab();
@@ -4854,7 +4826,7 @@ Você confirma que irá comparecer?`;
           this.appointments = appointments;
 
           // Forçar atualização da interface admin se estiver ativa
-          if (window.location.pathname.includes("admin.html")) {
+          if (this.isAdminDashboardRoute()) {
             await this.loadAdminDashboard();
           }
 
@@ -5729,7 +5701,7 @@ Você confirma que irá comparecer?`;
                 </div>
                 <p class="confirmation-message">
                     Seu agendamento foi realizado com sucesso! 
-                    Foi aberto o WhatsApp para enviar a confirmação à empreendedora (Izabela).
+                    Foi aberto o WhatsApp para enviar a confirmação à empreendedora.
                 </p>
                         <button class="btn-primary" onclick="clinica.closeModal()">
             <i class="fas fa-home"></i> Voltar ao Início
@@ -7114,7 +7086,7 @@ ${appointment.notes ? `📝 *Observações:* ${appointment.notes}` : ""}`;
       }
 
       // Verificar se está na página admin
-      if (!window.location.pathname.includes("admin.html")) {
+      if (!this.isAdminDashboardRoute()) {
         console.log(
           "⏸️ Não está na página admin, parando atualização automática",
         );
@@ -7223,8 +7195,11 @@ document.addEventListener("DOMContentLoaded", () => {
         // Página oculta - pode parar ou manter
         console.log("👁️ Página oculta");
       } else {
-        // Página visível novamente - verificar se está na página admin
-        if (window.location.pathname.includes("admin.html")) {
+        if (
+          window.clinica &&
+          typeof window.clinica.isAdminDashboardRoute === "function" &&
+          window.clinica.isAdminDashboardRoute()
+        ) {
           console.log("👁️ Página admin visível novamente");
         }
       }
